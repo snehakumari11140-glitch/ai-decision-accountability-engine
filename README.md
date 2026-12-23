@@ -3,7 +3,7 @@
 A platform to record, explain and audit decisions made by AI systems.
 
 ## Status
-Phase 1: backend foundation and health endpoint.
+Phase 2: database layer and migrations.
 
 ## Run the backend (Windows PowerShell)
 ```powershell
@@ -20,3 +20,6 @@ API docs: http://127.0.0.1:8000/docs
 ```powershell
 python -m pytest -v
 ```
+## Database
+Create PostgreSQL databases `ade_dev` and `ade_test`, set their URLs in `backend/.env`,
+then run `alembic upgrade head` from `backend`.

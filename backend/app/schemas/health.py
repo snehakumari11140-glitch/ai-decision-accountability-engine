@@ -10,3 +10,8 @@ class HealthResponse(BaseModel):
     version: str
     environment: str
     timestamp: datetime
+
+
+class DatabaseHealthResponse(BaseModel):
+    status: Literal["ok"]
+    database: Literal["reachable"]
