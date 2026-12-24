@@ -1,10 +1,13 @@
 import pytest
+from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.engine import make_url
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
 from app.db.base import Base
+from app.db.session import get_db
+from app.main import app
 from app import models  # noqa: F401  (registers the tables on Base)
 
 
@@ -34,3 +37,11 @@ def db_session(test_engine):
         with Session(bind=connection, join_transaction_mode="create_savepoint") as session:
             yield session
         transaction.rollback()
+
+
+@pytest.fixture
+def client(db_session):
+    """An API client that uses the rolled-back test session."""
+    app.dependency_overrides[get_db] = lambda: db_session
+    yield TestClient(app)
+    app.dependency_overrides.clear()

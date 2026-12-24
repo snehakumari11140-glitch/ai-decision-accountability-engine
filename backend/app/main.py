@@ -1,8 +1,12 @@
 import logging
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 
+from app.api.auth import router as auth_router
 from app.api.health import router as health_router
+from app.api.users import router as users_router
 from app.core.config import get_settings
 
 settings = get_settings()
@@ -19,6 +23,16 @@ app = FastAPI(
     description="Records, explains and audits decisions made by AI systems.",
 )
 
+
+@app.exception_handler(RequestValidationError)
+def handle_validation_error(request: Request, error: RequestValidationError) -> JSONResponse:
+    """Explain what was invalid without echoing submitted values such as passwords."""
+    details = [{"loc": e["loc"], "msg": e["msg"], "type": e["type"]} for e in error.errors()]
+    return JSONResponse(status_code=422, content={"detail": details})
+
+
 app.include_router(health_router, prefix="/api/v1")
+app.include_router(auth_router, prefix="/api/v1")
+app.include_router(users_router, prefix="/api/v1")
 
 logger.info("%s started in %s mode", settings.app_name, settings.environment)
