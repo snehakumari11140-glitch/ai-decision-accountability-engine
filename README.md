@@ -3,7 +3,7 @@
 A platform to record, explain and audit decisions made by AI systems.
 
 ## Status
-Phase 2: database layer and migrations.
+Phase 3: authentication and roles.
 
 ## Run the backend (Windows PowerShell)
 ```powershell
@@ -23,3 +23,9 @@ python -m pytest -v
 ## Database
 Create PostgreSQL databases `ade_dev` and `ade_test`, set their URLs in `backend/.env`,
 then run `alembic upgrade head` from `backend`.
+## Authentication
+Set `JWT_SECRET_KEY` in `backend/.env`. Register at `POST /api/v1/auth/register`,
+then use **Authorize** in the API docs.
+
+Known limitations: registration is open, and there is no login rate limiting,
+logout or password reset yet.
