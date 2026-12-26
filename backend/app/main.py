@@ -5,7 +5,9 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 from app.api.auth import router as auth_router
+from app.api.decisions import router as decisions_router
 from app.api.health import router as health_router
+from app.api.model_versions import router as model_versions_router
 from app.api.users import router as users_router
 from app.core.config import get_settings
 
@@ -34,5 +36,7 @@ def handle_validation_error(request: Request, error: RequestValidationError) -> 
 app.include_router(health_router, prefix="/api/v1")
 app.include_router(auth_router, prefix="/api/v1")
 app.include_router(users_router, prefix="/api/v1")
+app.include_router(model_versions_router, prefix="/api/v1")
+app.include_router(decisions_router, prefix="/api/v1")
 
 logger.info("%s started in %s mode", settings.app_name, settings.environment)
