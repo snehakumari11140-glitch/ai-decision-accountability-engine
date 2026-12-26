@@ -37,9 +37,11 @@ app.include_router(health_router, prefix="/api/v1")
 app.include_router(auth_router, prefix="/api/v1")
 app.include_router(users_router, prefix="/api/v1")
 app.include_router(model_versions_router, prefix="/api/v1")
+from app.api.policies import router as policies_router
 app.include_router(decisions_router, prefix="/api/v1")
 
 logger.info("%s started in %s mode", settings.app_name, settings.environment)
 
 from app.api.evidence import router as evidence_router
 app.include_router(evidence_router, prefix="/api/v1")
+app.include_router(policies_router, prefix="/api/v1")

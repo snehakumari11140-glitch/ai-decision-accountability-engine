@@ -2,6 +2,15 @@ from app.models.decision import Decision
 from app.models.evidence import Evidence
 from app.models.model_version import ModelVersion
 from app.models.organization import Organization
+from app.models.policy import Policy
 from app.models.user import Role, User
 
-__all__ = ["Decision", "Evidence", "ModelVersion", "Organization", "Role", "User"]
+__all__ = [
+    "Decision",
+    "Evidence",
+    "ModelVersion",
+    "Organization",
+    "Policy",
+    "Role",
+    "User",
+]
