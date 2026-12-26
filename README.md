@@ -3,7 +3,7 @@
 A platform to record, explain and audit decisions made by AI systems.
 
 ## Status
-Phase 4: decision ingestion and version tracking.
+Phase 5 (in progress): evidence management.
 
 ## Run the backend (Windows PowerShell)
 ```powershell
@@ -36,3 +36,9 @@ organization's decisions.
 
 Explanations are reported by the source system and are not verified.
 Records are not yet tamper-evident.
+
+## Evidence
+Attach evidence with `POST /api/v1/decisions/{decision_id}/evidence` and list it with `GET`.
+The server stores a SHA-256 fingerprint of the content. A mismatch shows the content or
+hash changed. A match does not prove the evidence is true, or that someone with database
+access did not change both.
