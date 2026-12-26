@@ -1,4 +1,5 @@
 from app.models.decision import Decision
+from app.models.evaluation import PolicyEvaluation
 from app.models.evidence import Evidence
 from app.models.model_version import ModelVersion
 from app.models.organization import Organization
@@ -11,6 +12,7 @@ __all__ = [
     "ModelVersion",
     "Organization",
     "Policy",
+    "PolicyEvaluation",
     "Role",
     "User",
 ]
