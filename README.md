@@ -3,7 +3,7 @@
 A platform to record, explain and audit decisions made by AI systems.
 
 ## Status
-Phase 3: authentication and roles.
+Phase 4: decision ingestion and version tracking.
 
 ## Run the backend (Windows PowerShell)
 ```powershell
@@ -29,3 +29,10 @@ then use **Authorize** in the API docs.
 
 Known limitations: registration is open, and there is no login rate limiting,
 logout or password reset yet.
+## Decisions
+Admins and developers can register model versions at `POST /api/v1/model-versions`
+and record decisions at `POST /api/v1/decisions`. All roles can read their own
+organization's decisions.
+
+Explanations are reported by the source system and are not verified.
+Records are not yet tamper-evident.
