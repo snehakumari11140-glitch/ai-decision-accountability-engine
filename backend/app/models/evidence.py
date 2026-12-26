@@ -32,3 +32,8 @@ class Evidence(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
+
+    @property
+    def fingerprint_matches(self) -> bool:
+        """True if the stored content still produces the stored hash."""
+        return fingerprint(self.content) == self.content_sha256
