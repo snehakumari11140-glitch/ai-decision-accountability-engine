@@ -3,7 +3,7 @@
 A platform to record, explain and audit decisions made by AI systems.
 
 ## Status
-Phase 5 (in progress): evidence management.
+Phase 5 complete: evidence, policies and policy evaluation.
 
 ## Run the backend (Windows PowerShell)
 ```powershell
@@ -42,3 +42,14 @@ Attach evidence with `POST /api/v1/decisions/{decision_id}/evidence` and list it
 The server stores a SHA-256 fingerprint of the content. A mismatch shows the content or
 hash changed. A match does not prove the evidence is true, or that someone with database
 access did not change both.
+
+## Policies and evaluation
+Admins create rules at `POST /api/v1/policies`. Check a decision with
+`POST /api/v1/decisions/{decision_id}/evaluations`.
+
+Outcomes: `violation`, `indeterminate`, `approval_required`, `passed`, `no_policies`.
+`passed` only means the configured rules did not match. It does not mean the decision
+was fair or correct.
+
+## Demo
+With the server running, run `python demo.py` from `backend` using an admin account.
