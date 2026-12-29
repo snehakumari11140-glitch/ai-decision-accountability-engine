@@ -4,6 +4,7 @@ from app.models.evidence import Evidence
 from app.models.model_version import ModelVersion
 from app.models.organization import Organization
 from app.models.policy import Policy
+from app.models.review import Review
 from app.models.user import Role, User
 
 __all__ = [
@@ -13,6 +14,7 @@ __all__ = [
     "Organization",
     "Policy",
     "PolicyEvaluation",
+    "Review",
     "Role",
     "User",
 ]
