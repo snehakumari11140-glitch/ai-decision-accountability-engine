@@ -3,7 +3,7 @@
 A platform to record, explain and audit decisions made by AI systems.
 
 ## Status
-Phase 5 complete: evidence, policies and policy evaluation.
+Phase 6 complete: human approval and override.
 
 ## Run the backend (Windows PowerShell)
 ```powershell
@@ -53,3 +53,16 @@ was fair or correct.
 
 ## Demo
 With the server running, run `python demo.py` from `backend` using an admin account.
+
+## Human review
+Flagged decisions appear at `GET /api/v1/reviews/pending`. Admins and reviewers act with
+`POST /api/v1/decisions/{decision_id}/review` (approve, reject or override) and must give a reason.
+
+- You cannot review a decision you recorded.
+- A policy violation cannot be approved.
+- The original decision is kept; the review is stored beside it.
+
+Limitations: only evaluated decisions enter the queue, and evaluation is started manually.
+An admin can create a second reviewer account, so separation of duties relies on trusted admins.
+
+Demo: run `python demo.py`, then `python review_demo.py`, from `backend` with the server running.
