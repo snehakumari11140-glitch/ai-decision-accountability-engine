@@ -46,4 +46,6 @@ logger.info("%s started in %s mode", settings.app_name, settings.environment)
 from app.api.evidence import router as evidence_router
 app.include_router(evidence_router, prefix="/api/v1")
 app.include_router(policies_router, prefix="/api/v1")
+from app.api.reviews import router as reviews_router
 app.include_router(evaluations_router, prefix="/api/v1")
+app.include_router(reviews_router, prefix="/api/v1")
