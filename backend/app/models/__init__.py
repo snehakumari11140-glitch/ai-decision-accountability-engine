@@ -1,3 +1,4 @@
+from app.models.audit_event import AuditEvent
 from app.models.decision import Decision
 from app.models.evaluation import PolicyEvaluation
 from app.models.evidence import Evidence
@@ -8,6 +9,7 @@ from app.models.review import Review
 from app.models.user import Role, User
 
 __all__ = [
+    "AuditEvent",
     "Decision",
     "Evidence",
     "ModelVersion",
