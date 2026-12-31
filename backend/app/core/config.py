@@ -17,6 +17,8 @@ class Settings(BaseSettings):
     test_database_url: SecretStr | None = None
     jwt_secret_key: SecretStr = Field(min_length=32)
     access_token_expire_minutes: int = Field(default=30, ge=5, le=1440)
+    openai_api_key: SecretStr | None = None  # optional: only needed for AI explanations
+    openai_model: str | None = None
 
     model_config = SettingsConfigDict(
         env_file=BACKEND_DIR / ".env",
