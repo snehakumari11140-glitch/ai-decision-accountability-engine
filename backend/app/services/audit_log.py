@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 from app.models import (
     AuditEvent,
     Decision,
+    DecisionExplanation,
     Evidence,
     ModelVersion,
     Policy,
@@ -50,6 +51,11 @@ TRACKED = {
     "evaluation": (
         PolicyEvaluation,
         ("decision_id", "outcome", "results", "evaluated_by", "created_at"),
+    ),
+    "explanation": (
+        DecisionExplanation,
+        ("decision_id", "model", "content", "fields_not_in_input", "attempts",
+         "created_by", "created_at"),
     ),
     "review": (
         Review,
