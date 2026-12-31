@@ -10,6 +10,7 @@ from app.api.evidence import find_decision
 from app.db.session import get_db
 from app.models import Policy, PolicyEvaluation, Role, User
 from app.schemas.evaluation import EvaluationRead
+from app.services.audit_log import log_action
 from app.services.policy_engine import check_policy, overall_outcome
 
 logger = logging.getLogger(__name__)
@@ -40,6 +41,7 @@ def evaluate_decision(
         evaluated_by=user.id,
     )
     db.add(evaluation)
+    log_action(db, user, "evaluation.completed", evaluation, outcome=evaluation.outcome)
     db.commit()
     db.refresh(evaluation)
     logger.info("Decision %s evaluated: %s", decision.id, evaluation.outcome)

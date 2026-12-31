@@ -11,11 +11,11 @@ from app.api.evidence import find_decision
 from app.db.session import get_db
 from app.models import Decision, PolicyEvaluation, Review, Role, User
 from app.schemas.review import PendingReview, ReviewCreate, ReviewRead
+from app.services.audit_log import log_action
 from app.services.review_rules import NEEDS_REVIEW, refusal_reason, review_outcome
 
 logger = logging.getLogger(__name__)
 router = APIRouter(tags=["Human review"])
-
 
 def evaluation_to_review(db: Session, decision_id: uuid.UUID) -> PolicyEvaluation | None:
     """The saved evaluation with the most serious outcome needing a human."""
@@ -84,6 +84,7 @@ def review_decision(
     )
     try:
         db.add(review)
+        log_action(db, user, "review.submitted", review, action=review.action)
         db.commit()
     except IntegrityError:
         db.rollback()

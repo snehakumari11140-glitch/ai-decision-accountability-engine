@@ -10,6 +10,7 @@ from app.api.deps import get_current_user, require_roles
 from app.db.session import get_db
 from app.models import Decision, ModelVersion, Role, User
 from app.schemas.decision import DecisionCreate, DecisionPage, DecisionRead
+from app.services.audit_log import log_action
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/decisions", tags=["Decisions"])
@@ -30,6 +31,7 @@ def record_decision(
     )
     try:
         db.add(decision)
+        log_action(db, user, "decision.recorded", decision)
         db.commit()
     except IntegrityError:
         db.rollback()
