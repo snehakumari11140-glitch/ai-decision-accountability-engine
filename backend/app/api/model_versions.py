@@ -9,6 +9,7 @@ from app.api.deps import get_current_user, require_roles
 from app.db.session import get_db
 from app.models import ModelVersion, Role, User
 from app.schemas.decision import ModelVersionCreate, ModelVersionRead
+from app.services.audit_log import log_action
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/model-versions", tags=["Model versions"])
@@ -25,6 +26,7 @@ def create_model_version(
     )
     try:
         db.add(model_version)
+        log_action(db, user, "model_version.registered", model_version)
         db.commit()
     except IntegrityError:
         db.rollback()

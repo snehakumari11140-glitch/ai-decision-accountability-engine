@@ -1,7 +1,7 @@
 import uuid
 
 import pytest
-from sqlalchemy import select
+from sqlalchemy import delete, select
 
 from app.models import AuditEvent
 from app.services.audit_chain import GENESIS_HASH, append_event, compute_hash, find_problem
@@ -12,6 +12,7 @@ from tests.test_auth import register
 def chain(client, db_session):
     """Three audit entries for one organization, read back from the database."""
     admin = register(client).json()
+    db_session.execute(delete(AuditEvent))  # start from an empty chain
     for number in (1, 2, 3):
         append_event(
             db_session,

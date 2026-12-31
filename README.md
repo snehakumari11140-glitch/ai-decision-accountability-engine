@@ -3,7 +3,7 @@
 A platform to record, explain and audit decisions made by AI systems.
 
 ## Status
-Phase 6 complete: human approval and override.
+Phase 7 complete: Hash-chained audit log
 
 ## Run the backend (Windows PowerShell)
 ```powershell
@@ -66,3 +66,5 @@ Limitations: only evaluated decisions enter the queue, and evaluation is started
 An admin can create a second reviewer account, so separation of duties relies on trusted admins.
 
 Demo: run `python demo.py`, then `python review_demo.py`, from `backend` with the server running.
+
+See [how the audit log works and its limits](docs/audit-log.md).

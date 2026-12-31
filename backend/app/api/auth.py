@@ -17,6 +17,7 @@ from app.db.session import get_db
 from app.models import Organization, Role, User
 from app.schemas.auth import RegisterRequest, Token
 from app.schemas.user import UserRead
+from app.services.audit_log import log_action
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/auth", tags=["Authentication"])
@@ -36,7 +37,8 @@ def register(data: RegisterRequest, db: Session = Depends(get_db)) -> User:
             role=Role.ADMIN,
         )
         db.add(user)
-        db.commit()  # saves both rows, or neither
+        log_action(db, user, "user.registered", user, role=user.role)
+        db.commit()  # saves all the rows, or none
     except IntegrityError:
         db.rollback()
         raise HTTPException(

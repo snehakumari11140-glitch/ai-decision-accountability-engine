@@ -10,6 +10,7 @@ from app.db.session import get_db
 from app.models import Decision, Evidence, Role, User
 from app.models.evidence import fingerprint
 from app.schemas.evidence import EvidenceCreate, EvidenceRead
+from app.services.audit_log import log_action
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/decisions/{decision_id}/evidence", tags=["Evidence"])
@@ -38,6 +39,7 @@ def add_evidence(
         added_by=user.id,
     )
     db.add(evidence)
+    log_action(db, user, "evidence.added", evidence)
     db.commit()
     db.refresh(evidence)
     logger.info("User %s added evidence %s", user.id, evidence.id)

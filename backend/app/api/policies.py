@@ -10,6 +10,7 @@ from app.api.deps import get_current_user, require_roles
 from app.db.session import get_db
 from app.models import Policy, Role, User
 from app.schemas.policy import PolicyCreate, PolicyRead, PolicyUpdate
+from app.services.audit_log import log_action
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/policies", tags=["Policies"])
@@ -26,6 +27,7 @@ def create_policy(
     )
     try:
         db.add(policy)
+        log_action(db, admin, "policy.created", policy)
         db.commit()
     except IntegrityError:
         db.rollback()
@@ -57,6 +59,7 @@ def update_policy(
     if policy is None or policy.organization_id != admin.organization_id:
         raise HTTPException(status.HTTP_404_NOT_FOUND, detail="Policy not found")
     policy.is_active = data.is_active
+    log_action(db, admin, "policy.switched", policy, is_active=data.is_active)
     db.commit()
     logger.info("User %s set policy %s active=%s", admin.id, policy.id, policy.is_active)
     return policy
