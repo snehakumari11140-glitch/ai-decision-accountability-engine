@@ -19,6 +19,8 @@ class Settings(BaseSettings):
     access_token_expire_minutes: int = Field(default=30, ge=5, le=1440)
     openai_api_key: SecretStr | None = None  # optional: only needed for AI explanations
     openai_model: str | None = None
+    chain_rpc_url: str | None = None  # optional: only needed for checkpoints
+    checkpoint_contract_address: str | None = None
 
     model_config = SettingsConfigDict(
         env_file=BACKEND_DIR / ".env",

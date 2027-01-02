@@ -3,7 +3,7 @@
 A platform to record, explain and audit decisions made by AI systems.
 
 ## Status
-Phase 9 complete: React web interface. AI explanations are tested with a fake AI client, not yet against the live OpenAI API.
+Phase 11 complete: blockchain checkpoints on a local test network. AI explanations are not yet tested against the live OpenAI API.
 
 ## Run the backend (Windows PowerShell)
 ```powershell
