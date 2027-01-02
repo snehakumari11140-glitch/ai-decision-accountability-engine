@@ -3,7 +3,7 @@
 A platform to record, explain and audit decisions made by AI systems.
 
 ## Status
-Phase 7 complete: Hash-chained audit log
+Phase 9 complete: React web interface. AI explanations are tested with a fake AI client, not yet against the live OpenAI API.
 
 ## Run the backend (Windows PowerShell)
 ```powershell
@@ -68,3 +68,15 @@ An admin can create a second reviewer account, so separation of duties relies on
 Demo: run `python demo.py`, then `python review_demo.py`, from `backend` with the server running.
 
 See [how the audit log works and its limits](docs/audit-log.md).
+
+## Run the frontend
+
+Start the backend first. Then, in a second terminal:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:5173.
