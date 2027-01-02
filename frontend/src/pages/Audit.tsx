@@ -1,4 +1,6 @@
-import { Card, ErrorText, useApi } from "../components";
+import { api } from "../api";
+import { useAuth } from "../auth";
+import { buttonStyle, Card, ErrorText, useAction, useApi } from "../components";
 
 interface Verification {
   valid: boolean;
@@ -12,6 +14,12 @@ interface AuditEvent {
   event_type: string;
   created_at: string;
   entry_hash: string;
+}
+
+interface CheckpointReport {
+  valid: boolean | null;
+  problem: string | null;
+  checkpoints: { sequence: number; stored_at: string; matches: boolean }[];
 }
 
 export default function Audit() {
@@ -32,10 +40,12 @@ export default function Audit() {
             Decisions without an audit entry: {result.decisions_without_audit_entry}
           </p>
           <p className="mt-2 text-xs text-slate-500">
-            This check cannot detect removal of the newest entries or a rebuilt chain.
+            On its own, this check cannot detect removal of the newest entries or a rebuilt
+            chain. Compare with checkpoints below.
           </p>
         </Card>
       )}
+      <Checkpoints />
       <ul className="divide-y rounded-lg border bg-white text-sm">
         {events.data?.map((event) => (
           <li key={event.sequence} className="p-3">
@@ -47,5 +57,42 @@ export default function Audit() {
         ))}
       </ul>
     </>
+  );
+}
+
+function Checkpoints() {
+  const { user } = useAuth();
+  const report = useApi<CheckpointReport>("/audit/checkpoints");
+  const save = useAction();
+  const data = report.data;
+
+  return (
+    <Card title="Blockchain checkpoints">
+      <ErrorText message={report.error || save.error} />
+      {data?.valid === null && <p className="text-sm">No checkpoints yet.</p>}
+      {data?.valid === true && (
+        <p className="text-sm text-green-700">The log matches every checkpoint.</p>
+      )}
+      {data?.problem && <p className="text-sm text-red-700">{data.problem}</p>}
+      <ul className="my-2 text-sm">
+        {data?.checkpoints.map((item) => (
+          <li key={item.sequence}>
+            Entry #{item.sequence} · {new Date(item.stored_at).toLocaleString()} ·{" "}
+            {item.matches ? "matches" : "DOES NOT MATCH"}
+          </li>
+        ))}
+      </ul>
+      {user?.role === "admin" && data && (
+        <button className={buttonStyle} disabled={save.busy}
+          onClick={() =>
+            save.run(async () => {
+              await api.post("/audit/checkpoints");
+              report.reload();
+            })
+          }>
+          Save checkpoint
+        </button>
+      )}
+    </Card>
   );
 }

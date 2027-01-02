@@ -6,6 +6,7 @@ from fastapi.responses import JSONResponse
 
 from app.api.audit import router as audit_router
 from app.api.auth import router as auth_router
+from app.api.checkpoints import router as checkpoints_router
 from app.api.decisions import router as decisions_router
 from app.api.evaluations import router as evaluations_router
 from app.api.evidence import router as evidence_router
@@ -50,5 +51,6 @@ app.include_router(evaluations_router, prefix="/api/v1")
 app.include_router(reviews_router, prefix="/api/v1")
 app.include_router(audit_router, prefix="/api/v1")
 app.include_router(explanations_router, prefix="/api/v1")
+app.include_router(checkpoints_router, prefix="/api/v1")
 
 logger.info("%s started in %s mode", settings.app_name, settings.environment)
