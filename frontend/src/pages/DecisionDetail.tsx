@@ -4,6 +4,7 @@ import { useParams } from "react-router";
 import { api, errorMessage } from "../api";
 import { useAuth } from "../auth";
 import { buttonStyle, Card, ErrorText, inputStyle, Json, useApi } from "../components";
+import EvidenceForm from "../EvidenceForm";
 import type { Decision, Evaluation, Evidence, Explanation, Review } from "../types";
 
 export default function DecisionDetail() {
@@ -91,6 +92,7 @@ export default function DecisionDetail() {
             <p className="whitespace-pre-wrap">{item.content}</p>
           </div>
         ))}
+        {canEvaluate && <EvidenceForm url={`${base}/evidence`} onAdded={evidence.reload} />}
       </Card>
 
       <Card title="AI explanation">

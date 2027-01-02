@@ -1,8 +1,29 @@
 export type Role = "admin" | "developer" | "reviewer" | "auditor";
 
 export interface User {
+  id: string;
+  email: string;
   full_name: string;
   role: Role;
+  is_active: boolean;
+}
+
+export interface ModelVersion {
+  id: string;
+  model_name: string;
+  version: string;
+}
+
+export interface Policy {
+  id: string;
+  name: string;
+  decision_type: string;
+  source: string;
+  field_name: string | null;
+  operator: string;
+  value: string | number | boolean;
+  effect: string;
+  is_active: boolean;
 }
 
 export interface Decision {
