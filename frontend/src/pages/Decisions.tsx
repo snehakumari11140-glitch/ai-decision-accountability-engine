@@ -1,12 +1,15 @@
 import { useState } from "react";
 import { Link } from "react-router";
 
+import { useAuth } from "../auth";
 import { buttonStyle, ErrorText, useApi } from "../components";
 import type { Decision } from "../types";
 
 const PAGE_SIZE = 10;
 
 export default function Decisions() {
+  const { user } = useAuth();
+  const canRecord = user?.role === "admin" || user?.role === "developer";
   const [offset, setOffset] = useState(0);
   const { data, error } = useApi<{ total: number; items: Decision[] }>(
     `/decisions?limit=${PAGE_SIZE}&offset=${offset}`,
@@ -14,7 +17,10 @@ export default function Decisions() {
 
   return (
     <>
-      <h1 className="text-xl font-semibold">Decisions</h1>
+      <div className="flex items-center justify-between">
+        <h1 className="text-xl font-semibold">Decisions</h1>
+        {canRecord && <Link to="/decisions/new" className={buttonStyle}>Record a decision</Link>}
+      </div>
       <ErrorText message={error} />
       {!data && !error && <p>Loading...</p>}
       {data?.total === 0 && <p>No decisions recorded yet.</p>}
